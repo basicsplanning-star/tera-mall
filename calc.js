@@ -59,7 +59,7 @@ function compute(D,T){
   dues.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
   const US={};
   for(const u of D.units||[]){const L=Object.values(C).find(c=>c.kind==='L'&&c.rec.unit===u.id&&c.rec.status==='ساري'&&c.start<=T),Sx=Object.values(C).find(c=>c.kind==='S'&&c.rec.unit===u.id&&c.rec.status==='ساري'),ld=(D.leads||[]).find(x=>x.unit===u.id&&x.stage==='محجوز'&&(!x.resEnd||x.resEnd>=T));
-    US[u.id]={L,S:Sx,ld,s:L&&Sx?'مباعة ومؤجرة':L?'مؤجرة':Sx?'مباعة':u.block?u.block:ld?'محجوزة':u.plan==='للبيع'?'معروضة للبيع':'شاغرة'}}
+    US[u.id]={L,S:Sx,ld,s:u._s?u._s:L&&Sx?'مباعة ومؤجرة':L?'مؤجرة':Sx?'مباعة':u.block?u.block:ld?'محجوزة':u.plan==='للبيع'?'معروضة للبيع':'شاغرة'}}
   const area=(D.units||[]).reduce((a,u)=>a+num(u.area),0),occ=(D.units||[]).filter(u=>US[u.id].L||US[u.id].S).reduce((a,u)=>a+num(u.area),0);
   return{T,D,U,P,C,CL:Object.values(C),dues,alloc,US,area,gla:num(st.gla)||area,occ,st,grace}}
 // تداخل عقود نفس الوحدة
